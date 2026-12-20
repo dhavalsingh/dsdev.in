@@ -18,6 +18,12 @@
     li:not(:last-child)::before { content: ""; position: absolute; top: 0.85rem; bottom: -0.85rem; left: 0; border-left: 1px solid #cecec3; }
     li::after { content: ""; position: absolute; left: -0.22rem; top: 0.66rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #96978c; box-shadow: 0 0 0 4px #faf9f5; }
     li:last-child::after { background: #a43b19; box-shadow: 0 0 0 4px #f3e3d9; }
+    details { margin: 1.25rem 0; font-size: 1rem; }
+    summary { cursor: pointer; font-weight: 600; }
+    summary::marker { color: #a43b19; font-size: 0.8em; }
+    details p { margin-top: 0.75rem; }
+    dl { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 0.75rem; font-size: 0.9375rem; }
+    dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
     nav { font-size: 1rem; }
   </style>
 </head>
@@ -26,6 +32,19 @@
   <main>
     <h1>Local inference log</h1>
     <p>I use Qwen3 0.6B on the Radeon GPU for new <a href="https://pi.dev/" target="_blank" rel="noopener noreferrer">Pi</a> sessions. On my old Dell, it generates about 25 tokens a second.</p>
+
+    <details>
+      <summary>What does Q4_K_M mean?</summary>
+      <p>A model’s weights are the numbers it learned during training. Quantization stores those numbers with fewer bits. The same model can come in several versions, or “quants,” that trade precision for smaller files.</p>
+      <p>GGUF is the file format. Q4_K_M is the quantization I used. It’s called 4-bit because most weights use four bits each. Some use more bits to preserve detail. That mix is what “mixed precision” means.</p>
+      <dl aria-label="Q4_K_M file sizes on disk">
+        <dt>Qwen3 0.6B</dt><dd>396,705,472 bytes</dd>
+        <dt>Qwen3 1.7B</dt><dd>1,107,409,472 bytes</dd>
+        <dt>Qwen3 4B Abliterated</dt><dd>2,497,280,544 bytes</dd>
+      </dl>
+      <p>These are file sizes on disk. Video memory usage depends on how many layers run on the GPU, plus space for calculations and the cache of earlier tokens. A longer context can increase that cache even when the file stays the same.</p>
+      <p>I tested only Q4_K_M for each model. The models differ in size and the 4B run also used the CPU, so these timings can’t tell me how much faster or slower another quant would be.</p>
+    </details>
 
     <article>
       <h2><time datetime="2026-12-20">20 December 2026</time> · Getting Pi running</h2>
@@ -56,7 +75,7 @@
         </li>
         <li>
           <h3>Compare generation speeds</h3>
-          <p>I used a 2,048-token context for this test. After one warmup per model, I timed three 128-token responses to different sorting algorithm prompts. I measured output generation only. Ubuntu was updating in the background, so these speeds reflect everyday conditions.</p>
+          <p>I used a 2,048-token context for the benchmark and 8,192 for interactive Pi sessions. After one warmup per model, I timed three 128-token responses to different sorting algorithm prompts. I measured output generation only. Ubuntu was updating in the background, so the timing could vary with system load.</p>
           <p>I used Q4_K_M for all three models. The two smaller ones fit on the Radeon. Qwen3 0.6B averaged 25.3 tokens/s and 1.7B averaged 10.3 tokens/s.</p>
         </li>
         <li>

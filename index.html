@@ -99,18 +99,19 @@
     </dl>
 
     <details>
-      <summary>Generation speed &amp; my pick for Pi</summary>
+      <summary>Model size, speed &amp; my pick for Pi</summary>
       <p>I use <strong>Qwen3 0.6B</strong> with AMD Vulkan for new Pi sessions.</p>
-      <table aria-label="Generated tokens per second on the Dell Inspiron">
-        <thead><tr><th scope="col">Qwen3</th><th scope="col">Tokens/s</th></tr></thead>
+      <table aria-label="GGUF file sizes and generated tokens per second on the Dell Inspiron">
+        <thead><tr><th scope="col">Qwen3</th><th scope="col">File size</th><th scope="col">Tokens/s</th></tr></thead>
         <tbody>
-          <tr><th scope="row">0.6B</th><td>25.3</td></tr>
-          <tr><th scope="row">1.7B</th><td>10.3</td></tr>
-          <tr><th scope="row">4B Abliterated</th><td>2.8</td></tr>
+          <tr><th scope="row">0.6B</th><td>397 MB</td><td>25.3</td></tr>
+          <tr><th scope="row">1.7B</th><td>1.11 GB</td><td>10.3</td></tr>
+          <tr><th scope="row">4B Abliterated</th><td>2.50 GB</td><td>2.8</td></tr>
         </tbody>
       </table>
-      <p>The two smaller models fit on the Radeon. For 4B, I ran 14 layers on the GPU and the rest on the CPU.</p>
-      <p>Average generation speed over three 128-token runs after one warmup, with a 2,048-token context. Ubuntu updates ran in the background. All three models use <span class="hint" tabindex="0" role="button" aria-label="Q4_K_M" aria-describedby="quant" aria-expanded="false">Q4_K_M<span class="note" role="tooltip" id="quant" hidden><span>A compact format that stores most model weights in 4 bits so the model needs less memory.</span></span></span>.</p>
+      <p>I tested only one quantization for each GGUF model, <span class="hint" tabindex="0" role="button" aria-label="Q4_K_M" aria-describedby="quant" aria-expanded="false">Q4_K_M<span class="note" role="tooltip" id="quant" hidden><span>A mixed-precision setting. Most weights use 4 bits, while some use more bits to preserve detail.</span></span></span>. File size tells you how much disk space the model takes. Running it also needs memory for context and calculations.</p>
+      <p>The two smaller models fit in the Radeon’s 2 GB of VRAM. For 4B, I ran 14 layers on the GPU and the rest on the CPU.</p>
+      <p>I averaged three 128-token generations after one warmup with a 2,048-token context. Ubuntu updates ran in the background. I use 8,192 tokens in Pi.</p>
     </details>
 
     <p class="log"><time datetime="2026-12-20">20 Dec 2026</time> · <a href="/experiments/" target="_blank" rel="noopener noreferrer">Local inference log ↗</a><br>How I got Pi running on an old Dell, from a 105°C CPU test to 25.3 tokens/s on the Radeon.</p>
