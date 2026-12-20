@@ -37,12 +37,14 @@
       <summary>What does Q4_K_M mean?</summary>
       <p>A model’s weights are the numbers it learned during training. Quantization stores those numbers with fewer bits. The same model can come in several versions, or “quants,” that trade precision for smaller files.</p>
       <p>GGUF is the file format. Q4_K_M is the quantization I used. It’s called 4-bit because most weights use four bits each. Some use more bits to preserve detail. That mix is what “mixed precision” means.</p>
+      <p>I checked the files directly. Each of the two smaller models contained 168 groups of numbers (tensors) stored as Q4_K, 29 as Q6_K and 113 as F32. The 4B model had 216, 37 and 145 respectively. Those counts describe groups of different sizes, so they don’t tell you the fraction of individual weights at each precision.</p>
       <dl aria-label="Q4_K_M file sizes on disk">
         <dt>Qwen3 0.6B</dt><dd>396,705,472 bytes</dd>
         <dt>Qwen3 1.7B</dt><dd>1,107,409,472 bytes</dd>
         <dt>Qwen3 4B Abliterated</dt><dd>2,497,280,544 bytes</dd>
       </dl>
       <p>These are file sizes on disk. Video memory usage depends on how many layers run on the GPU, plus space for calculations and the cache of earlier tokens. A longer context can increase that cache even when the file stays the same.</p>
+      <p>For example, llama.cpp reported 372.65 MiB of GPU memory for the 0.6B model’s weights at both context lengths. When I increased the context from 2,048 to 8,192 tokens, the FP16 key/value cache grew from 224 MiB to 896 MiB. That’s four times the cache for the same model.</p>
       <p>I tested only Q4_K_M for each model. The models differ in size and the 4B run also used the CPU, so these timings can’t tell me how much faster or slower another quant would be.</p>
     </details>
 
