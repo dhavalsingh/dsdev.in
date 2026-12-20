@@ -106,9 +106,11 @@
         <tbody>
           <tr><th scope="row">0.6B</th><td>25.3</td></tr>
           <tr><th scope="row">1.7B</th><td>10.3</td></tr>
+          <tr><th scope="row">4B Abliterated</th><td>2.8</td></tr>
         </tbody>
       </table>
-      <p>Average of three 128-token runs on the Radeon with a 2,048-token context. All three models use <span class="hint" tabindex="0" role="button" aria-label="Q4_K_M" aria-describedby="quant" aria-expanded="false">Q4_K_M<span class="note" role="tooltip" id="quant" hidden><span>A compact format that stores most model weights in 4 bits so the model needs less memory.</span></span></span>.</p>
+      <p>The two smaller models fit on the Radeon. For 4B, I ran 14 layers on the GPU and the rest on the CPU.</p>
+      <p>Average generation speed over three 128-token runs after one warmup, with a 2,048-token context. Ubuntu updates ran in the background. All three models use <span class="hint" tabindex="0" role="button" aria-label="Q4_K_M" aria-describedby="quant" aria-expanded="false">Q4_K_M<span class="note" role="tooltip" id="quant" hidden><span>A compact format that stores most model weights in 4 bits so the model needs less memory.</span></span></span>.</p>
     </details>
 
     <p class="log"><time datetime="2026-12-20">20 Dec 2026</time> · <a href="/experiments/" target="_blank" rel="noopener noreferrer">Local inference log ↗</a><br>How I got Pi running on an old Dell, from a 105°C CPU test to 25.3 tokens/s on the Radeon.</p>

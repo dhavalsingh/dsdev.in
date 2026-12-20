@@ -56,8 +56,13 @@
         </li>
         <li>
           <h3>Compare generation speeds</h3>
-          <p>I used a 2,048-token context for this test. After one warmup per model, I timed three 128-token responses to different sorting algorithm prompts. I measured output generation only.</p>
-          <p>Both Q4_K_M models fit on the Radeon. Qwen3 0.6B averaged 25.3 tokens/s and 1.7B averaged 10.3. The 4B Abliterated model is too large to fit entirely in 2 GB of video memory.</p>
+          <p>I used a 2,048-token context for this test. After one warmup per model, I timed three 128-token responses to different sorting algorithm prompts. I measured output generation only. Ubuntu was updating in the background, so these speeds reflect everyday conditions.</p>
+          <p>I used Q4_K_M for all three models. The two smaller ones fit on the Radeon. Qwen3 0.6B averaged 25.3 tokens/s and 1.7B averaged 10.3 tokens/s.</p>
+        </li>
+        <li>
+          <h3>Split the 4B model across CPU and GPU</h3>
+          <p>The 2.50 GB file for <a href="https://huggingface.co/bartowski/mlabonne_Qwen3-4B-abliterated-GGUF" target="_blank" rel="noopener noreferrer">Qwen3 4B Abliterated</a> exceeded the Radeon’s 2 GB of video memory. I offloaded 14 layers to the GPU via Vulkan and ran the rest on the CPU. It averaged 2.8 tokens/s across three runs (3.04, 2.53 and 2.97).</p>
+          <p>I stopped the 4B server after testing and kept the model installed for occasional use. Qwen3 0.6B on AMD Vulkan is still my default for new Pi sessions.</p>
         </li>
       </ol>
     </article>
