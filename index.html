@@ -106,7 +106,7 @@
         </span>
         <span class="model">
           <a aria-describedby="setup-1" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/unsloth/Qwen3-1.7B-GGUF">Qwen3 1.7B</a><button type="button" aria-label="My Qwen3 1.7B setup" aria-controls="setup-1" aria-expanded="false"></button>
-          <span class="note" role="tooltip" id="setup-1" hidden><span><strong>GGUF · Q4_K_M</strong><br>I measured 10.3 tokens/s on the Radeon. The whole model fit in its 2 GB of VRAM.</span></span>
+          <span class="note" role="tooltip" id="setup-1" hidden><span><strong>GGUF · Q4_K_M</strong><br>I use the CPU for 1.7B in Pi. I measured 10.3 tokens/s in an earlier Radeon test.</span></span>
         </span>
         <span class="model">
           <a aria-describedby="setup-2" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/bartowski/mlabonne_Qwen3-4B-abliterated-GGUF">Qwen3 4B Abliterated</a><button type="button" aria-label="My Qwen3 4B Abliterated setup" aria-controls="setup-2" aria-expanded="false"></button>
@@ -121,7 +121,7 @@
 
     <details>
       <summary>Model size, speed &amp; my pick for Pi</summary>
-      <p>I use <strong>Qwen3 0.6B</strong> with AMD Vulkan for new Pi sessions.</p>
+      <p>My Pi default is <strong>Qwen3 0.6B</strong> on Radeon Vulkan with 8,192 tokens and thinking set to max.</p>
       <table aria-label="GGUF file sizes and generated tokens per second on the Dell Inspiron">
         <thead><tr><th scope="col">Qwen3</th><th scope="col">File size</th><th scope="col">Tokens/s</th></tr></thead>
         <tbody>
@@ -130,9 +130,9 @@
           <tr><th scope="row">4B Abliterated</th><td>2.50 GB</td><td>2.8</td></tr>
         </tbody>
       </table>
-      <p>I tested only one quantization for each GGUF model, Q4_K_M. File size tells you how much disk space the model takes. Running it also needs memory for context and calculations.</p>
+      <p>I benchmarked all three at Q4_K_M with thinking off and a 2,048-token context.</p>
       <p>The two smaller models fit in the Radeon’s 2 GB of VRAM. For 4B, I ran 14 layers on the GPU and the rest on the CPU.</p>
-      <p>I averaged three 128-token generations after one warmup with a 2,048-token context. Ubuntu updates ran in the background. I use 8,192 tokens in Pi.</p>
+      <p>I averaged three 128-token generations after one warmup. Ubuntu updates ran in the background.</p>
     </details>
 
     <p class="log"><a href="/experiments/" target="_blank" rel="noopener noreferrer">Local inference log ↗</a></p>

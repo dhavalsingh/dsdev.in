@@ -18,6 +18,10 @@
     li:not(:last-child)::before { content: ""; position: absolute; top: 0.85rem; bottom: -0.85rem; left: 0; border-left: 1px solid #cecec3; }
     li::after { content: ""; position: absolute; left: -0.22rem; top: 0.66rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #96978c; box-shadow: 0 0 0 4px #faf9f5; }
     li:last-child::after { background: #a43b19; box-shadow: 0 0 0 4px #f3e3d9; }
+    details { margin-top: 0.85rem; font-size: 1rem; }
+    summary { cursor: pointer; width: fit-content; }
+    summary::marker { color: #a43b19; font-size: 0.8em; }
+    details p { margin-top: 0.65rem; }
     nav { font-size: 1rem; }
   </style>
 </head>
@@ -25,7 +29,14 @@
   <nav><a href="/" target="_blank" rel="noopener noreferrer">← Dhaval Singh</a></nav>
   <main>
     <h1>Local inference log</h1>
-    <p>I use Qwen3 0.6B on the Radeon GPU for new <a href="https://pi.dev/" target="_blank" rel="noopener noreferrer">Pi</a> sessions. On my old Dell, it generates about 25 tokens a second.</p>
+    <p>I use Qwen3 0.6B on the Radeon GPU for new <a href="https://pi.dev/" target="_blank" rel="noopener noreferrer">Pi</a> sessions.</p>
+    <details id="pi-settings">
+      <summary>My current Pi settings</summary>
+      <p>I run all three Qwen3 models through llama.cpp at Q4_K_M with an 8,192-token context.</p>
+      <p><strong>0.6B and 1.7B</strong> · I run 0.6B on the Radeon via Vulkan and 1.7B on the CPU. I set thinking to max in Pi. The prompt, thinking and answer share the context, with no separate limit on thinking.</p>
+      <p>For both, I use temperature 0.6, top-p 0.95 and top-k 20.</p>
+      <p><strong>4B Abliterated</strong> · I load it on demand with 14 layers on the Radeon and the rest on the CPU. I keep thinking off and limit output to 1,024 tokens.</p>
+    </details>
 
     <article>
       <h2><time datetime="2026-12-20">20 December 2026</time> · Getting Pi running</h2>
@@ -57,8 +68,8 @@
         </li>
         <li>
           <h3>I compared generation speeds</h3>
-          <p>I used a 2,048-token context for the benchmark and 8,192 for interactive Pi sessions. After one warmup per model, I timed three 128-token responses to different sorting algorithm prompts. I measured output generation only. Ubuntu was updating in the background, so the timing could vary with system load.</p>
-          <p>I used Q4_K_M for all three models. The two smaller ones fit on the Radeon. Qwen3 0.6B averaged 25.3 tokens/s and 1.7B averaged 10.3 tokens/s.</p>
+          <p>I ran these benchmarks with thinking off and a 2,048-token context. After one warmup per model, I timed three 128-token responses to different sorting algorithm prompts. I measured output generation only. Ubuntu was updating in the background, so the timing could vary with system load.</p>
+          <p>I used Q4_K_M for all three models. I ran both smaller models on the Radeon for this test. Qwen3 0.6B averaged 25.3 tokens/s and 1.7B averaged 10.3 tokens/s.</p>
         </li>
         <li>
           <h3>I split the 4B model across CPU and GPU</h3>
