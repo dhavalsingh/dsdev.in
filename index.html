@@ -19,6 +19,9 @@
     h1 { font: 2.625rem/1.15 Georgia, serif; letter-spacing: -0.045em; margin: 0 0 1.25rem; }
     h2 { font-size: 1em; font-weight: 600; margin: 2rem 0 0.25rem; }
     p { margin: 0; color: #50514b; text-wrap: pretty; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.25rem; margin: 0.85rem 0 0; font-size: 1rem; }
+    dt { color: #65665f; }
+    dd { margin: 0; }
     s { color: #70716a; }
     footer { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 3rem; font-size: 1rem; }
     a { color: inherit; text-decoration-color: #b4b3aa; text-underline-offset: 0.24em; }
@@ -34,7 +37,15 @@
     <p>Codex, Claude Code, Devin, T3, Littlebird, <s>Cursor</s></p>
 
     <h2>Local models</h2>
-    <p>Gemma 3, Qwen 3, Llama 3.2</p>
+    <p>I’m planning to try these models on my old Dell Inspiron 15 running Ubuntu with 8 GB of RAM, using just the CPU.</p>
+    <dl>
+      <dt>LLM</dt>
+      <dd>Qwen3 4B or Phi-4-mini</dd>
+      <dt>Speech to text</dt>
+      <dd>whisper.cpp small q4_0</dd>
+      <dt>Text to speech</dt>
+      <dd>Kokoro-82M</dd>
+    </dl>
   </main>
   <footer>
     <a href="/blog">Blog</a>
