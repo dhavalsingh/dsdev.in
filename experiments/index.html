@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local inference log · Dhaval Singh</title>
+  <meta name="description" content="Experiments running Pi and local language models on an old Dell Inspiron 15.">
+  <style>
+    body { max-width: 34rem; margin: auto; padding: clamp(3rem, 10vh, 6rem) 1.5rem; background: #faf9f5; color: #282923; font: 1.0625rem/1.65 system-ui, sans-serif; letter-spacing: -0.015em; }
+    h1 { font: clamp(2rem, 7vw, 2.625rem)/1.15 Georgia, serif; letter-spacing: -0.045em; margin: 2rem 0 1rem; }
+    h2 { margin: 2.5rem 0 1.5rem; font-size: 1rem; color: #97401f; font-weight: 600; }
+    h3 { margin: 0; font-size: 1em; font-weight: 600; }
+    p { margin: 0.25rem 0 0; color: #50514b; text-wrap: pretty; }
+    a { color: inherit; text-decoration-color: #b4b3aa; text-underline-offset: 0.24em; }
+    a:hover, a:focus-visible { color: #a43b19; text-decoration-color: currentColor; }
+    ol { list-style: none; margin: 0 0 0 0.3rem; padding: 0; }
+    li { position: relative; padding: 0 0 1.5rem 1.5rem; }
+    li:not(:last-child)::before { content: ""; position: absolute; top: 0.85rem; bottom: -0.85rem; left: 0; border-left: 1px solid #cecec3; }
+    li::after { content: ""; position: absolute; left: -0.22rem; top: 0.66rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #96978c; box-shadow: 0 0 0 4px #faf9f5; }
+    li:last-child::after { background: #a43b19; box-shadow: 0 0 0 4px #f3e3d9; }
+    nav { font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <nav><a href="/" target="_blank" rel="noopener noreferrer">← Dhaval Singh</a></nav>
+  <main>
+    <h1>Local inference log</h1>
+    <p>I use Qwen3 0.6B on the Radeon GPU for new <a href="https://pi.dev/" target="_blank" rel="noopener noreferrer">Pi</a> sessions. On my old Dell, it generates about 25 tokens a second.</p>
+
+    <article>
+      <h2><time datetime="2026-12-20">20 December 2026</time> · Getting Pi running</h2>
+      <ol role="list">
+        <li>
+          <h3>Start with the old Dell</h3>
+          <p>I put my Inspiron 5548 back to work with Ubuntu 22.04, a Core i5-5200U, 8 GB of DDR3L and a hard drive. I expected to use only the CPU. I set up SSH and tmux so I could reconnect from my Mac without losing a session.</p>
+        </li>
+        <li>
+          <h3>Figure out why it disappeared</h3>
+          <p>I thought the laptop was asleep. The logs showed no suspend events, but Wi-Fi had switched bands around the outages. I chose 2.4 GHz and kept the laptop awake when idle or closed on mains power. It can still sleep on battery.</p>
+        </li>
+        <li>
+          <h3>Stop at 105°C</h3>
+          <p>My first CPU run with Qwen3 1.7B in llama.cpp hit 105°C during background upgrades. I stopped it, limited inference to one thread and added thermal backoff. I also disabled thinking and set the model to unload when idle. Pi’s first successful file read ran at about 5.4 tokens/s.</p>
+        </li>
+        <li>
+          <h3>Try both GPUs</h3>
+          <p>I found two Vulkan options. The Intel HD 5500 managed 3.1 tokens/s in a short 1.7B test and put pressure on shared memory. The Radeon R7 had 2 GB of its own and reached 10.3 tokens/s in the later warm benchmark.</p>
+        </li>
+        <li>
+          <h3>Watch the laptop from my Mac</h3>
+          <p>I built <a href="https://github.com/dhavalsingh/HarborStats" target="_blank" rel="noopener noreferrer">HarborStats</a> to monitor the CPU and fan, manage models and open Pi, Terminal and Codex. I stopped an unused dictation app and kept Ubuntu.</p>
+        </li>
+        <li>
+          <h3>Give Pi more context</h3>
+          <p>With Qwen3 0.6B and a 4,096-token context, Pi stopped after one token. At 8,192 it called the read tool and returned the contents of two test files correctly. I made 0.6B on AMD Vulkan the default for new sessions and kept my existing session on 1.7B.</p>
+        </li>
+        <li>
+          <h3>Compare generation speeds</h3>
+          <p>I used a 2,048-token context for this test. After one warmup per model, I timed three 128-token responses to different sorting algorithm prompts. I measured output generation only.</p>
+          <p>Both Q4_K_M models fit on the Radeon. Qwen3 0.6B averaged 25.3 tokens/s and 1.7B averaged 10.3. The 4B Abliterated model is too large to fit entirely in 2 GB of video memory.</p>
+        </li>
+      </ol>
+    </article>
+  </main>
+</body>
+</html>

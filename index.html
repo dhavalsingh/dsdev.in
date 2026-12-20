@@ -60,6 +60,24 @@
     .note span { display: block; background: #30312b; padding: 0.7rem 0.9rem; border-radius: 0.55rem; }
     .below { bottom: auto; top: 100%; padding: 0.5rem 0 0; }
     .below::before { top: 0.25rem; bottom: auto; }
+    .log { margin-top: 1.35rem; border-left: 1px solid #cecec3; padding-left: 1rem; position: relative; font-size: 0.95rem; }
+    .log::before { content: ""; position: absolute; top: 0.55rem; left: -0.26rem; width: 0.5rem; height: 0.5rem; background: #a43b19; border-radius: 50%; }
+    .log time { color: #65665f; }
+    .models a { text-wrap: balance; }
+    details { margin-top: 1rem; font-size: 0.95rem; }
+    summary { cursor: pointer; width: fit-content; }
+    summary::marker { color: #a43b19; font-size: 0.8em; }
+    details p { margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: 0.32rem 0; text-align: right; font-weight: 400; }
+    th:first-child { text-align: left; }
+    thead { color: #65665f; }
+    tbody tr { border-top: 1px solid #deded6; }
+    @media (max-width: 480px) {
+      .models a { display: block; width: fit-content; }
+      .models .sep { display: none; }
+      table { font-size: 0.875rem; }
+    }
   </style>
 </head>
 <body>
@@ -73,12 +91,27 @@
     <h2>Local models</h2>
     <dl>
       <dt><span class="hint" tabindex="0" role="button" aria-label="LLM" aria-describedby="llm" aria-expanded="false">LLM<span class="note" role="tooltip" id="llm" hidden><span>A large language model generates text one token at a time. A 1.7B model has 1.7 billion parameters.</span></span></span></dt>
-      <dd><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/Qwen/Qwen3-1.7B">Qwen3 1.7B</a></dd>
+      <dd class="models"><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/unsloth/Qwen3-0.6B-GGUF">Qwen3 0.6B</a><span class="sep">, </span><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/unsloth/Qwen3-1.7B-GGUF">Qwen3 1.7B</a><span class="sep">, </span><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/bartowski/mlabonne_Qwen3-4B-abliterated-GGUF">Qwen3 4B Abliterated</a></dd>
       <dt>Speech to text</dt>
       <dd><a target="_blank" rel="noopener noreferrer" href="https://github.com/ggml-org/whisper.cpp">whisper.cpp small q4_0</a></dd>
       <dt>Text to speech</dt>
       <dd><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a></dd>
     </dl>
+
+    <details>
+      <summary>Generation speed &amp; my pick for Pi</summary>
+      <p>I use <strong>Qwen3 0.6B</strong> with AMD Vulkan for new Pi sessions.</p>
+      <table aria-label="Generated tokens per second on the Dell Inspiron">
+        <thead><tr><th scope="col">Qwen3</th><th scope="col">Tokens/s</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0.6B</th><td>25.3</td></tr>
+          <tr><th scope="row">1.7B</th><td>10.3</td></tr>
+        </tbody>
+      </table>
+      <p>Average of three 128-token runs on the Radeon with a 2,048-token context. All three models use <span class="hint" tabindex="0" role="button" aria-label="Q4_K_M" aria-describedby="quant" aria-expanded="false">Q4_K_M<span class="note" role="tooltip" id="quant" hidden><span>A compact format that stores most model weights in 4 bits so the model needs less memory.</span></span></span>.</p>
+    </details>
+
+    <p class="log"><time datetime="2026-12-20">20 Dec 2026</time> · <a href="/experiments/" target="_blank" rel="noopener noreferrer">Local inference log ↗</a><br>How I got Pi running on an old Dell, from a 105°C CPU test to 25.3 tokens/s on the Radeon.</p>
 
     <h2>Hardware</h2>
     <p>My everyday computer is a MacBook Pro with an M4 Pro chip.</p>
