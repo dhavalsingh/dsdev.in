@@ -4,7 +4,11 @@
 <title>Looking for a post?</title>
 <script>
 const path = location.pathname.replace(/^\/blog(?=\/|$)/, '') || '/';
-location.replace('https://www.dsdev.in' + path + location.search + location.hash);
+if (/^\/experiments(?:\/|$)/.test(location.pathname)) {
+  location.replace('/');
+} else {
+  location.replace('https://www.dsdev.in' + path + location.search + location.hash);
+}
 </script>
 <a target="_blank" rel="noopener noreferrer" href="https://www.dsdev.in/">Find a post on Dhaval Singh’s blog</a>
 </html>

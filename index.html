@@ -71,7 +71,6 @@
     .note span { display: block; background: #30312b; padding: 0.7rem 0.9rem; border-radius: 0.55rem; }
     .below { bottom: auto; top: 100%; padding: 0.5rem 0 0; }
     .below::before { top: 0.25rem; bottom: auto; }
-    .log { margin-top: 0.7rem; font-size: 0.95rem; }
     .models { display: flex; flex-wrap: wrap; column-gap: 0.5rem; }
     details { margin-top: 1rem; font-size: 0.95rem; }
     summary { cursor: pointer; width: fit-content; }
@@ -102,11 +101,11 @@
       <dd class="models">
         <span class="model">
           <a aria-describedby="setup-0" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/unsloth/Qwen3-0.6B-GGUF">Qwen3 0.6B</a><button type="button" aria-label="My Qwen3 0.6B setup" aria-controls="setup-0" aria-expanded="false"></button>
-          <span class="note" role="tooltip" id="setup-0" hidden><span><strong>GGUF · Q4_K_M</strong><br>My default for new Pi sessions. I use an 8,192-token context on the Radeon.</span></span>
+          <span class="note" role="tooltip" id="setup-0" hidden><span><strong>GGUF · Q4_K_M</strong><br>I measured 25.3 tokens/s on the Radeon.</span></span>
         </span>
         <span class="model">
           <a aria-describedby="setup-1" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/unsloth/Qwen3-1.7B-GGUF">Qwen3 1.7B</a><button type="button" aria-label="My Qwen3 1.7B setup" aria-controls="setup-1" aria-expanded="false"></button>
-          <span class="note" role="tooltip" id="setup-1" hidden><span><strong>GGUF · Q4_K_M</strong><br>I use the CPU for 1.7B in Pi. I measured 10.3 tokens/s in an earlier Radeon test.</span></span>
+          <span class="note" role="tooltip" id="setup-1" hidden><span><strong>GGUF · Q4_K_M</strong><br>I measured 10.3 tokens/s on the Radeon.</span></span>
         </span>
         <span class="model">
           <a aria-describedby="setup-2" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/bartowski/mlabonne_Qwen3-4B-abliterated-GGUF">Qwen3 4B Abliterated</a><button type="button" aria-label="My Qwen3 4B Abliterated setup" aria-controls="setup-2" aria-expanded="false"></button>
@@ -120,8 +119,7 @@
     </dl>
 
     <details>
-      <summary>Model size, speed &amp; my pick for Pi</summary>
-      <p>My Pi default is <strong>Qwen3 0.6B</strong> on Radeon Vulkan with 8,192 tokens and thinking set to max.</p>
+      <summary>Model sizes and benchmarks</summary>
       <table aria-label="GGUF file sizes and generated tokens per second on the Dell Inspiron">
         <thead><tr><th scope="col">Qwen3</th><th scope="col">File size</th><th scope="col">Tokens/s</th></tr></thead>
         <tbody>
@@ -134,8 +132,6 @@
       <p>The two smaller models fit in the Radeon’s 2 GB of VRAM. For 4B, I ran 14 layers on the GPU and the rest on the CPU.</p>
       <p>I averaged three 128-token generations after one warmup. Ubuntu updates ran in the background.</p>
     </details>
-
-    <p class="log"><a href="/experiments/#pi-settings" target="_blank" rel="noopener noreferrer">Full Pi settings ↗</a> · <a href="/experiments/" target="_blank" rel="noopener noreferrer">Local inference log ↗</a></p>
 
     <h2>Hardware</h2>
     <p>My everyday computer is a MacBook Pro with an M4 Pro chip.</p>
