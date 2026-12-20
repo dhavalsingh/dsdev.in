@@ -26,15 +26,26 @@
     footer { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 3rem; font-size: 1rem; }
     a { color: inherit; text-decoration-color: #b4b3aa; text-underline-offset: 0.24em; }
     a:hover, a:focus-visible { color: #a43b19; text-decoration-color: currentColor; }
-    .hint {
-      position: relative;
+    .model { position: relative; display: inline-block; }
+    .model button {
+      background: transparent;
+      padding: 0;
+      border: none;
+      color: #65665f;
       cursor: help;
-      display: inline-block;
-      text-decoration: underline dotted #908e7d;
-      text-underline-offset: 0.25em;
+      font: italic 0.85rem Georgia, serif;
+      width: 1.5rem;
+      height: 1.5rem;
     }
-    .hint:focus-visible { outline: 2px solid #a43b19; outline-offset: 3px; }
-    .hint[aria-expanded="true"] { color: #a43b19; }
+    .model button::before {
+      content: "i";
+      display: inline-block;
+      width: 1em;
+      line-height: 1em;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+    }
+    .model button[aria-expanded="true"] { color: #a43b19; }
     .note {
       position: absolute;
       z-index: 1;
@@ -60,10 +71,8 @@
     .note span { display: block; background: #30312b; padding: 0.7rem 0.9rem; border-radius: 0.55rem; }
     .below { bottom: auto; top: 100%; padding: 0.5rem 0 0; }
     .below::before { top: 0.25rem; bottom: auto; }
-    .log { margin-top: 1.35rem; border-left: 1px solid #cecec3; padding-left: 1rem; position: relative; font-size: 0.95rem; }
-    .log::before { content: ""; position: absolute; top: 0.55rem; left: -0.26rem; width: 0.5rem; height: 0.5rem; background: #a43b19; border-radius: 50%; }
-    .log time { color: #65665f; }
-    .models a { text-wrap: balance; }
+    .log { margin-top: 0.7rem; font-size: 0.95rem; }
+    .models { display: flex; flex-wrap: wrap; column-gap: 0.5rem; }
     details { margin-top: 1rem; font-size: 0.95rem; }
     summary { cursor: pointer; width: fit-content; }
     summary::marker { color: #a43b19; font-size: 0.8em; }
@@ -74,8 +83,7 @@
     thead { color: #65665f; }
     tbody tr { border-top: 1px solid #deded6; }
     @media (max-width: 480px) {
-      .models a { display: block; width: fit-content; }
-      .models .sep { display: none; }
+      .models { flex-direction: column; align-items: flex-start; }
       table { font-size: 0.875rem; }
     }
   </style>
@@ -90,8 +98,21 @@
 
     <h2>Local models</h2>
     <dl>
-      <dt><span class="hint" tabindex="0" role="button" aria-label="LLM" aria-describedby="llm" aria-expanded="false">LLM<span class="note" role="tooltip" id="llm" hidden><span>A large language model generates text one token at a time. A 1.7B model has 1.7 billion parameters.</span></span></span></dt>
-      <dd class="models"><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/unsloth/Qwen3-0.6B-GGUF">Qwen3 0.6B</a><span class="sep">, </span><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/unsloth/Qwen3-1.7B-GGUF">Qwen3 1.7B</a><span class="sep">, </span><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/bartowski/mlabonne_Qwen3-4B-abliterated-GGUF">Qwen3 4B Abliterated</a></dd>
+      <dt>LLM</dt>
+      <dd class="models">
+        <span class="model">
+          <a aria-describedby="setup-0" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/unsloth/Qwen3-0.6B-GGUF">Qwen3 0.6B</a><button type="button" aria-label="My Qwen3 0.6B setup" aria-controls="setup-0" aria-expanded="false"></button>
+          <span class="note" role="tooltip" id="setup-0" hidden><span><strong>GGUF · Q4_K_M</strong><br>My default for new Pi sessions. I use an 8,192-token context on the Radeon.</span></span>
+        </span>
+        <span class="model">
+          <a aria-describedby="setup-1" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/unsloth/Qwen3-1.7B-GGUF">Qwen3 1.7B</a><button type="button" aria-label="My Qwen3 1.7B setup" aria-controls="setup-1" aria-expanded="false"></button>
+          <span class="note" role="tooltip" id="setup-1" hidden><span><strong>GGUF · Q4_K_M</strong><br>I measured 10.3 tokens/s on the Radeon. The whole model fit in its 2 GB of VRAM.</span></span>
+        </span>
+        <span class="model">
+          <a aria-describedby="setup-2" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/bartowski/mlabonne_Qwen3-4B-abliterated-GGUF">Qwen3 4B Abliterated</a><button type="button" aria-label="My Qwen3 4B Abliterated setup" aria-controls="setup-2" aria-expanded="false"></button>
+          <span class="note" role="tooltip" id="setup-2" hidden><span><strong>GGUF · Q4_K_M</strong><br>I ran 14 layers on the Radeon and the rest on the CPU. I keep this model installed for occasional use.</span></span>
+        </span>
+      </dd>
       <dt>Speech to text</dt>
       <dd><a target="_blank" rel="noopener noreferrer" href="https://github.com/ggml-org/whisper.cpp">whisper.cpp small q4_0</a></dd>
       <dt>Text to speech</dt>
@@ -109,18 +130,18 @@
           <tr><th scope="row">4B Abliterated</th><td>2.50 GB</td><td>2.8</td></tr>
         </tbody>
       </table>
-      <p>I tested only one quantization for each GGUF model, <span class="hint" tabindex="0" role="button" aria-label="Q4_K_M" aria-describedby="quant" aria-expanded="false">Q4_K_M<span class="note" role="tooltip" id="quant" hidden><span>A mixed-precision setting. Most weights use 4 bits, while some use more bits to preserve detail.</span></span></span>. File size tells you how much disk space the model takes. Running it also needs memory for context and calculations.</p>
+      <p>I tested only one quantization for each GGUF model, Q4_K_M. File size tells you how much disk space the model takes. Running it also needs memory for context and calculations.</p>
       <p>The two smaller models fit in the Radeon’s 2 GB of VRAM. For 4B, I ran 14 layers on the GPU and the rest on the CPU.</p>
       <p>I averaged three 128-token generations after one warmup with a 2,048-token context. Ubuntu updates ran in the background. I use 8,192 tokens in Pi.</p>
     </details>
 
-    <p class="log"><time datetime="2026-12-20">20 Dec 2026</time> · <a href="/experiments/" target="_blank" rel="noopener noreferrer">Local inference log ↗</a><br>How I got Pi running on an old Dell, from a 105°C CPU test to 25.3 tokens/s on the Radeon.</p>
+    <p class="log"><a href="/experiments/" target="_blank" rel="noopener noreferrer">Local inference log ↗</a></p>
 
     <h2>Hardware</h2>
     <p>My everyday computer is a MacBook Pro with an M4 Pro chip.</p>
 
     <h2>Local inference · Dell Inspiron 15 5548</h2>
-    <p>I run Ubuntu 22.04 LTS on the Dell. I’ve tested <span class="hint" tabindex="0" role="button" aria-label="inference" aria-describedby="inference" aria-expanded="false">inference<span class="note" role="tooltip" id="inference" hidden><span>Inference is when a trained model produces an output, like a transcript of a voice recording.</span></span></span> on the CPU and on the AMD GPU via <span class="hint" tabindex="0" role="button" aria-label="Vulkan" aria-describedby="vulkan" aria-expanded="false">Vulkan<span class="note" role="tooltip" id="vulkan" hidden><span>Vulkan lets the model use the Radeon graphics chip for calculations that would otherwise run on the CPU.</span></span></span>.</p>
+    <p>I run Ubuntu 22.04 LTS on the Dell. I’ve tested inference on the CPU and on the AMD GPU via Vulkan.</p>
     <dl>
       <dt>CPU</dt>
       <dd>Intel Core i5-5200U · 2.2 GHz<br>2 cores · 4 threads</dd>
@@ -143,7 +164,7 @@
     let active, pinned;
     function dismiss() {
       if (!active) return;
-      active.setAttribute('aria-expanded', 'false');
+      active.querySelector('button').setAttribute('aria-expanded', 'false');
       active.querySelector('.note').hidden = true;
       active = null;
       pinned = false;
@@ -151,7 +172,7 @@
     function explain(term) {
       dismiss();
       active = term;
-      term.setAttribute('aria-expanded', 'true');
+      term.querySelector('button').setAttribute('aria-expanded', 'true');
       const note = term.querySelector('.note');
       note.hidden = false;
       const box = term.getBoundingClientRect();
@@ -162,7 +183,7 @@
       note.style.setProperty('--tip', (center - left - 5) + 'px');
       note.classList.toggle('below', box.top < note.offsetHeight + 8);
     }
-    for (const term of document.querySelectorAll('.hint')) {
+    for (const term of document.querySelectorAll('.model')) {
       term.onpointerenter = e => {
         if (e.pointerType === 'mouse' && active !== term) {
           explain(term);
@@ -171,21 +192,16 @@
       term.onpointerleave = e => {
         if (e.pointerType === 'mouse' && active === term && !pinned) dismiss();
       };
-      term.onfocus = () => {
-        if (term.matches(':focus-visible')) explain(term);
-      };
-      term.onblur = () => { if (active === term) dismiss(); };
-      term.onclick = e => {
-        if (e.target !== term) return;
+      term.addEventListener('focusin', e => {
+        if (e.target.matches(':focus-visible') && active !== term) explain(term);
+      });
+      term.addEventListener('focusout', e => {
+        if (active === term && !term.contains(e.relatedTarget)) dismiss();
+      });
+      term.querySelector('button').onclick = () => {
         if (active === term && pinned) return dismiss();
         explain(term);
         pinned = true;
-      };
-      term.onkeydown = e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          term.click();
-        }
       };
     }
     document.addEventListener('pointerdown', e => { if (!active?.contains(e.target)) dismiss(); });
