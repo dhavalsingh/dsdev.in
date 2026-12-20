@@ -26,6 +26,40 @@
     footer { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 3rem; font-size: 1rem; }
     a { color: inherit; text-decoration-color: #b4b3aa; text-underline-offset: 0.24em; }
     a:hover, a:focus-visible { color: #a43b19; text-decoration-color: currentColor; }
+    .hint {
+      position: relative;
+      cursor: help;
+      display: inline-block;
+      text-decoration: underline dotted #908e7d;
+      text-underline-offset: 0.25em;
+    }
+    .hint:focus-visible { outline: 2px solid #a43b19; outline-offset: 3px; }
+    .hint[aria-expanded="true"] { color: #a43b19; }
+    .note {
+      position: absolute;
+      z-index: 1;
+      left: var(--offset, 0px);
+      bottom: 100%;
+      width: min(16rem, 100vw - 3rem);
+      padding-bottom: 0.5rem;
+      cursor: text;
+      color: #faf9f5;
+      font: normal 0.9rem/1.45 system-ui, sans-serif;
+      letter-spacing: normal;
+      text-align: left;
+      text-wrap: pretty;
+    }
+    .note::before {
+      content: "";
+      position: absolute;
+      left: var(--tip);
+      bottom: 0.25rem;
+      border: 5px solid #30312b;
+      transform: rotate(45deg);
+    }
+    .note span { display: block; background: #30312b; padding: 0.7rem 0.9rem; border-radius: 0.55rem; }
+    .below { bottom: auto; top: 100%; padding: 0.5rem 0 0; }
+    .below::before { top: 0.25rem; bottom: auto; }
   </style>
 </head>
 <body>
@@ -38,7 +72,7 @@
 
     <h2>Local models</h2>
     <dl>
-      <dt>LLM</dt>
+      <dt><span class="hint" tabindex="0" role="button" aria-label="LLM" aria-describedby="llm" aria-expanded="false">LLM<span class="note" role="tooltip" id="llm" hidden><span>A large language model generates text one token at a time. A 1.7B model has 1.7 billion parameters.</span></span></span></dt>
       <dd><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/Qwen/Qwen3-1.7B">Qwen3 1.7B</a></dd>
       <dt>Speech to text</dt>
       <dd><a target="_blank" rel="noopener noreferrer" href="https://github.com/ggml-org/whisper.cpp">whisper.cpp small q4_0</a></dd>
@@ -50,7 +84,7 @@
     <p>My everyday computer is a MacBook Pro with an M4 Pro chip.</p>
 
     <h2>Local inference · Dell Inspiron 15 5548</h2>
-    <p>I run Ubuntu 22.04 LTS on the Dell. I’ve tested inference on the CPU and on the AMD GPU via Vulkan.</p>
+    <p>I run Ubuntu 22.04 LTS on the Dell. I’ve tested <span class="hint" tabindex="0" role="button" aria-label="inference" aria-describedby="inference" aria-expanded="false">inference<span class="note" role="tooltip" id="inference" hidden><span>Inference is when a trained model produces an output, like a transcript of a voice recording.</span></span></span> on the CPU and on the AMD GPU via <span class="hint" tabindex="0" role="button" aria-label="Vulkan" aria-describedby="vulkan" aria-expanded="false">Vulkan<span class="note" role="tooltip" id="vulkan" hidden><span>Vulkan lets the model use the Radeon graphics chip for calculations that would otherwise run on the CPU.</span></span></span>.</p>
     <dl>
       <dt>CPU</dt>
       <dd>Intel Core i5-5200U · 2.2 GHz<br>2 cores · 4 threads</dd>
@@ -69,5 +103,58 @@
     <a target="_blank" rel="noopener noreferrer" href="https://x.com/Dhavalsingh7">X</a>
     <a target="_blank" rel="noopener noreferrer" href="https://www.dsdev.in/rss.xml">RSS</a>
   </footer>
+  <script>
+    let active, pinned;
+    function dismiss() {
+      if (!active) return;
+      active.setAttribute('aria-expanded', 'false');
+      active.querySelector('.note').hidden = true;
+      active = null;
+      pinned = false;
+    }
+    function explain(term) {
+      dismiss();
+      active = term;
+      term.setAttribute('aria-expanded', 'true');
+      const note = term.querySelector('.note');
+      note.hidden = false;
+      const box = term.getBoundingClientRect();
+      const center = box.left + box.width / 2;
+      const left = Math.max(16, Math.min(center - note.offsetWidth / 2,
+        document.documentElement.clientWidth - note.offsetWidth - 16));
+      note.style.setProperty('--offset', (left - box.left) + 'px');
+      note.style.setProperty('--tip', (center - left - 5) + 'px');
+      note.classList.toggle('below', box.top < note.offsetHeight + 8);
+    }
+    for (const term of document.querySelectorAll('.hint')) {
+      term.onpointerenter = e => {
+        if (e.pointerType === 'mouse' && active !== term) {
+          explain(term);
+        }
+      };
+      term.onpointerleave = e => {
+        if (e.pointerType === 'mouse' && active === term && !pinned) dismiss();
+      };
+      term.onfocus = () => {
+        if (term.matches(':focus-visible')) explain(term);
+      };
+      term.onblur = () => { if (active === term) dismiss(); };
+      term.onclick = e => {
+        if (e.target !== term) return;
+        if (active === term && pinned) return dismiss();
+        explain(term);
+        pinned = true;
+      };
+      term.onkeydown = e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          term.click();
+        }
+      };
+    }
+    document.addEventListener('pointerdown', e => { if (!active?.contains(e.target)) dismiss(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') dismiss(); });
+    window.addEventListener('resize', dismiss);
+  </script>
 </body>
 </html>
