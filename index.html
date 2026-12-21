@@ -26,8 +26,8 @@
     footer { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 3rem; font-size: 1rem; }
     a { color: inherit; text-decoration-color: #b4b3aa; text-underline-offset: 0.24em; }
     a:hover, a:focus-visible { color: #a43b19; text-decoration-color: currentColor; }
-    .model { position: relative; display: inline-block; }
-    .model button {
+    .with-note { position: relative; display: inline-block; }
+    .with-note button {
       background: transparent;
       padding: 0;
       border: none;
@@ -37,7 +37,7 @@
       width: 1.5rem;
       height: 1.5rem;
     }
-    .model button::before {
+    .with-note button::before {
       content: "i";
       display: inline-block;
       width: 1em;
@@ -45,7 +45,7 @@
       border: 1px solid currentColor;
       border-radius: 50%;
     }
-    .model button[aria-expanded="true"] { color: #a43b19; }
+    .with-note button[aria-expanded="true"] { color: #a43b19; }
     .note {
       position: absolute;
       z-index: 1;
@@ -72,18 +72,8 @@
     .below { bottom: auto; top: 100%; padding: 0.5rem 0 0; }
     .below::before { top: 0.25rem; bottom: auto; }
     .models { display: flex; flex-wrap: wrap; column-gap: 0.5rem; }
-    details { margin-top: 1rem; font-size: 0.95rem; }
-    summary { cursor: pointer; width: fit-content; }
-    summary::marker { color: #a43b19; font-size: 0.8em; }
-    details p { margin-top: 0.5rem; }
-    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-variant-numeric: tabular-nums; }
-    th, td { padding: 0.32rem 0; text-align: right; font-weight: 400; }
-    th:first-child { text-align: left; }
-    thead { color: #65665f; }
-    tbody tr { border-top: 1px solid #deded6; }
     @media (max-width: 480px) {
       .models { flex-direction: column; align-items: flex-start; }
-      table { font-size: 0.875rem; }
     }
   </style>
 </head>
@@ -93,21 +83,23 @@
     <p>I’m a founding engineer at <a target="_blank" rel="noopener noreferrer" href="https://littlebird.ai/">Littlebird AI</a>. Before this, I was a founding engineer at <a target="_blank" rel="noopener noreferrer" href="https://seezo.io/">Seezo</a>.</p>
 
     <h2>Agents/tools I use</h2>
-    <p><a target="_blank" rel="noopener noreferrer" href="https://github.com/openai/codex">Codex</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/claude-code">Claude Code</a>, <a target="_blank" rel="noopener noreferrer" href="https://devin.ai/">Devin</a>, <a target="_blank" rel="noopener noreferrer" href="https://pi.dev/">Pi</a>, <a target="_blank" rel="noopener noreferrer" href="https://t3.codes/">T3</a>, <a target="_blank" rel="noopener noreferrer" href="https://littlebird.ai/">Littlebird</a>, <s><a target="_blank" rel="noopener noreferrer" href="https://cursor.com/">Cursor</a></s></p>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://github.com/openai/codex">Codex</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/claude-code">Claude Code</a>, <a target="_blank" rel="noopener noreferrer" href="https://devin.ai/">Devin</a>, <a target="_blank" rel="noopener noreferrer" href="https://pi.dev/">Pi</a>, <a target="_blank" rel="noopener noreferrer" href="https://t3.codes/">T3</a>, <a target="_blank" rel="noopener noreferrer" href="https://littlebird.ai/">Littlebird</a>, <span class="with-note"><s><a aria-describedby="cursor-note" target="_blank" rel="noopener noreferrer" href="https://cursor.com/">Cursor</a></s><button type="button" aria-label="Why I stopped using Cursor" aria-controls="cursor-note" aria-expanded="false"></button>
+      <span class="note" role="tooltip" id="cursor-note" hidden><span>I prefer Devin in Slack. I hit Cursor’s usage limits too quickly.</span></span>
+    </span></p>
 
     <h2>Local models</h2>
     <dl>
       <dt>LLM</dt>
       <dd class="models">
-        <span class="model">
+        <span class="with-note">
           <a aria-describedby="setup-0" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/unsloth/Qwen3-0.6B-GGUF">Qwen3 0.6B</a><button type="button" aria-label="My Qwen3 0.6B setup" aria-controls="setup-0" aria-expanded="false"></button>
-          <span class="note" role="tooltip" id="setup-0" hidden><span><strong>GGUF · Q4_K_M</strong><br>I measured 25.3 tokens/s on the Radeon.</span></span>
+          <span class="note" role="tooltip" id="setup-0" hidden><span><strong>GGUF · Q4_K_M</strong><br>I run this on the Radeon via Vulkan.</span></span>
         </span>
-        <span class="model">
+        <span class="with-note">
           <a aria-describedby="setup-1" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/unsloth/Qwen3-1.7B-GGUF">Qwen3 1.7B</a><button type="button" aria-label="My Qwen3 1.7B setup" aria-controls="setup-1" aria-expanded="false"></button>
-          <span class="note" role="tooltip" id="setup-1" hidden><span><strong>GGUF · Q4_K_M</strong><br>I measured 10.3 tokens/s on the Radeon.</span></span>
+          <span class="note" role="tooltip" id="setup-1" hidden><span><strong>GGUF · Q4_K_M</strong><br>I run this on the CPU.</span></span>
         </span>
-        <span class="model">
+        <span class="with-note">
           <a aria-describedby="setup-2" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/bartowski/mlabonne_Qwen3-4B-abliterated-GGUF">Qwen3 4B Abliterated</a><button type="button" aria-label="My Qwen3 4B Abliterated setup" aria-controls="setup-2" aria-expanded="false"></button>
           <span class="note" role="tooltip" id="setup-2" hidden><span><strong>GGUF · Q4_K_M</strong><br>I ran 14 layers on the Radeon and the rest on the CPU. I keep this model installed for occasional use.</span></span>
         </span>
@@ -117,21 +109,6 @@
       <dt>Text to speech</dt>
       <dd><a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a></dd>
     </dl>
-
-    <details>
-      <summary>Model sizes and benchmarks</summary>
-      <table aria-label="GGUF file sizes and generated tokens per second on the Dell Inspiron">
-        <thead><tr><th scope="col">Qwen3</th><th scope="col">File size</th><th scope="col">Tokens/s</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">0.6B</th><td>397 MB</td><td>25.3</td></tr>
-          <tr><th scope="row">1.7B</th><td>1.11 GB</td><td>10.3</td></tr>
-          <tr><th scope="row">4B Abliterated</th><td>2.50 GB</td><td>2.8</td></tr>
-        </tbody>
-      </table>
-      <p>I benchmarked all three at Q4_K_M with thinking off and a 2,048-token context.</p>
-      <p>The two smaller models fit in the Radeon’s 2 GB of VRAM. For 4B, I ran 14 layers on the GPU and the rest on the CPU.</p>
-      <p>I averaged three 128-token generations after one warmup. Ubuntu updates ran in the background.</p>
-    </details>
 
     <h2>Hardware</h2>
     <p>My everyday computer is a MacBook Pro with an M4 Pro chip.</p>
@@ -179,7 +156,7 @@
       note.style.setProperty('--tip', (center - left - 5) + 'px');
       note.classList.toggle('below', box.top < note.offsetHeight + 8);
     }
-    for (const term of document.querySelectorAll('.model')) {
+    for (const term of document.querySelectorAll('.with-note')) {
       term.onpointerenter = e => {
         if (e.pointerType === 'mouse' && active !== term) {
           explain(term);
